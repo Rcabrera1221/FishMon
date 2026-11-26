@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="FishMon365 — Plataforma inteligente de monitoreo multiparámetro y multinivel de calidad del agua.">
+  <title>FishMon365 | Monitoreo inteligente</title>
+
+
+
+  <style>/* FishMon365 — interfaz profesional de monitoreo IoT */
+:root{--navy:#101820;--navy-2:#1b2731;--ink:#202d38;--muted:#7c8a96;--line:#e7edf1;--canvas:#f3f6f8;--white:#fff;--yellow:#f6c400;--yellow-2:#ffe16b;--yellow-pale:#fff8d9;--blue:#1688c7;--blue-pale:#eaf6fc;--teal:#1b9b9a;--green:#169b68;--green-pale:#e7f7ef;--amber:#d88a17;--amber-pale:#fff4df;--red:#d94a4a;--red-pale:#fff0ef;--shadow:0 8px 24px rgba(18,36,49,.045);--radius:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"DM Sans",sans-serif;font-size:13px}button,input,select{font:inherit}button{cursor:pointer}.app-shell{min-height:100vh}.sidebar{width:248px;background:var(--navy);color:#e9eff3;position:fixed;inset:0 auto 0 0;padding:25px 17px 16px;display:flex;flex-direction:column;z-index:20}.brand{display:flex;align-items:center;gap:11px;color:#fff;text-decoration:none;padding:0 8px 31px}.brand-mark{width:39px;height:39px;border-radius:12px;background:var(--yellow);color:var(--navy);display:grid;place-items:center}.brand-mark svg{width:27px}.brand strong{font:700 17px "Space Grotesk";letter-spacing:-.6px}.brand em{color:var(--yellow);font-style:normal}.brand small{display:block;font-size:8px;letter-spacing:1.7px;color:#9caab4;margin-top:3px}.sidebar-label{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#72818d;padding:0 11px 11px}.sidebar-label-gap{margin-top:30px}.nav-list{display:grid;gap:5px}.nav-item{border:0;background:transparent;color:#aebbc4;text-align:left;padding:12px 11px;border-radius:9px;display:flex;align-items:center;gap:11px;font-size:12px;transition:.2s}.nav-item:hover{background:#202d38;color:#fff}.nav-item.active{background:var(--yellow);color:#15212a;font-weight:700;box-shadow:0 5px 15px #0002}.nav-icon{font-size:18px;width:20px;text-align:center}.nav-count{margin-left:auto;background:#3b2524;color:#ffb6a9;border-radius:20px;padding:2px 7px;font-size:9px}.device-mini{background:#1b2832;border:1px solid #2b3a45;border-radius:12px;padding:13px 12px;margin:0 3px}.device-mini-top{display:flex;align-items:center;gap:7px;font-size:11px}.device-mini small{display:block;color:#8796a0;margin-top:7px;font-size:10px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#20bb83;box-shadow:0 0 0 3px #20bb831a;flex:none}.main-area{margin-left:248px;min-height:100vh}.topbar{height:65px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:10}.breadcrumb{display:flex;gap:10px;align-items:center;color:#9aa5ad;font-size:11px}.breadcrumb b{color:#c4cbd0}.breadcrumb strong{color:#263541;font-weight:600}.topbar-right{display:flex;align-items:center;gap:18px}.demo-pill{font-size:9px;letter-spacing:.4px;color:#886500;background:#fff6d7;border:1px solid #f5e6a9;padding:7px 10px;border-radius:30px;display:flex;align-items:center;gap:7px;font-weight:700}.demo-pill .live-dot{background:#d7a900;box-shadow:none}.top-time{font-size:11px;color:#74828d;font-variant-numeric:tabular-nums}.icon-button{border:1px solid var(--line);background:white;border-radius:9px;width:32px;height:32px;color:#64737e}.mobile-menu{display:none}.page-content{max-width:1600px;margin:auto;padding:29px 32px 20px}.page-heading{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.eyebrow{font-size:9px;letter-spacing:1.5px;color:#82909a;font-weight:700;display:flex;align-items:center;gap:8px}.eyebrow-line{width:19px;height:2px;background:var(--yellow)}h1,h2,h3,p{margin-top:0}h1{font:700 29px "Space Grotesk";letter-spacing:-1px;margin:9px 0 4px;color:#1d2b35}h1 .heading-dot{color:#e7b500} .page-heading p{margin:0;color:#84919a;font-size:12px}.heading-actions{display:flex;gap:8px}.button{border:1px solid var(--line);border-radius:9px;padding:10px 13px;background:white;color:#475660;font-weight:600;font-size:11px;display:inline-flex;align-items:center;gap:8px;transition:.18s}.button:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.button-yellow{background:var(--yellow);border-color:var(--yellow);color:#17212a}.button-ghost{background:#fff}.button-small{padding:8px 11px;font-size:10px}.overview-strip{display:grid;grid-template-columns:1.7fr 1fr 1.1fr 1fr;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:25px;padding:17px 19px}.overview-main{display:flex;gap:12px;align-items:center;border-right:1px solid var(--line)}.overview-icon{width:38px;height:38px;border-radius:11px;background:var(--yellow-pale);color:#a47a00;display:grid;place-items:center;font-size:23px}.overview-main small,.overview-stat small{display:block;color:#8b98a1;font-size:8px;letter-spacing:1.1px;font-weight:700;margin-bottom:5px}.overview-main strong{display:block;font:600 14px "Space Grotesk"}.overview-main span{font-size:9px;color:#8a969e;display:block;margin-top:3px}.overview-stat{padding-left:22px;border-right:1px solid var(--line)}.overview-stat:last-child{border:0}.overview-stat strong{display:block;font:700 18px "Space Grotesk";font-variant-numeric:tabular-nums}.overview-stat strong i{font:500 10px "DM Sans";color:#8c989f}.overview-stat span{display:block;color:#8c989f;font-size:9px;margin-top:3px}.view-panel{display:none}.view-panel.active{display:block;animation:fadein .25s ease}@keyframes fadein{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.section-toolbar{display:flex;justify-content:space-between;align-items:center;margin:2px 0 14px}.section-toolbar h2{font:700 17px "Space Grotesk";margin:0 0 3px;letter-spacing:-.3px}.section-toolbar p,.panel-heading p{color:#929da5;font-size:10px;margin:0}.toolbar-controls{display:flex;align-items:center;gap:9px}.compact-label{font-size:8px;letter-spacing:.9px;color:#8c989f;font-weight:700}.select-control,.number-control{border:1px solid #e2e8ec;border-radius:8px;background:#fff;padding:9px 28px 9px 10px;color:#35444f;font-size:10px;outline:none}.select-control:focus,.number-control:focus,input:focus{border-color:#d5ae19;box-shadow:0 0 0 3px #f6c40020}.number-control{width:76px;padding-right:8px}.small-select{max-width:170px}.refresh-state{font-size:9px;color:#89969f;display:flex;align-items:center;gap:7px;margin-left:5px}.metric-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:15px}.metric-card,.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.metric-card{padding:14px 14px 11px;position:relative;min-width:0;overflow:hidden}.metric-card:before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:transparent}.metric-card.warning:before{background:var(--amber)}.metric-card.critical:before{background:var(--red)}.metric-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.metric-symbol{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:11px}.oxygen{background:#e7f4fc;color:#1688c7}.temperature{background:#fff0e6;color:#e17b35}.ph{background:#f1edff;color:#8065c8}.turbidity{background:#e8f7f2;color:#239778}.conductivity{background:#fff7d9;color:#a58100}.status-badge{font-size:8px;font-weight:700;border-radius:20px;padding:5px 7px}.status-badge.good{color:var(--green);background:var(--green-pale)}.status-badge.warning{color:var(--amber);background:var(--amber-pale)}.status-badge.critical{color:var(--red);background:var(--red-pale)}.metric-name{font-size:10px;color:#75838d;font-weight:600;white-space:nowrap}.metric-value{display:flex;align-items:baseline;gap:5px;margin:6px 0 5px}.metric-value strong{font:600 29px "Space Grotesk";letter-spacing:-1px;font-variant-numeric:tabular-nums}.metric-value span{font-size:10px;color:#7d8b94}.metric-meta{font-size:8px;color:#a0aab0;white-space:nowrap}.metric-meta b{color:#53636d;font-weight:600}.metric-chart{height:38px;margin-top:7px}.metric-chart svg{width:100%;height:100%;overflow:visible}.metric-foot{display:flex;justify-content:space-between;font-size:8px;color:#99a4aa}.metric-foot span:first-child{color:#438d7a;font-weight:600}.content-grid{display:grid;gap:14px;margin-bottom:14px}.two-col{grid-template-columns:1.55fr 1fr}.panel{padding:17px 18px;min-width:0}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-heading h3{font:600 13px "Space Grotesk";margin:0 0 4px}.tag-dark{font-size:8px;color:#596771;background:#f0f3f5;border-radius:5px;padding:5px 7px}.chart-legend{display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#62717b;margin:4px 0 0}.chart-legend>span:first-child{display:flex;align-items:center;gap:7px}.legend-dot{display:inline-block;width:7px;height:7px;border-radius:50%}.legend-dot.blue{background:#1688c7}.legend-dot.yellow{background:#e9b900}.legend-dot.teal{background:#1b9b9a}.legend-muted{color:#a1abb1}.large-chart-wrap{height:195px;margin-top:6px}.large-chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-axis{display:flex;justify-content:space-between;color:#a3adb4;font-size:8px;padding:0 3px}.depth-panel{overflow:hidden}.depth-visual{height:208px;border-radius:11px;overflow:hidden;background:#0b3852;position:relative}.depth-water{position:absolute;inset:0;background:linear-gradient(180deg,#3a91b5 0%,#126185 38%,#07334e 100%);overflow:hidden}.water-shimmer{position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,#a4e6ed,#e4f9f6,#70c6d6);opacity:.8}.depth-line{position:absolute;left:0;right:0;height:1px;border-top:1px dashed #d8f4fa77;z-index:2}.depth-line span{position:absolute;left:12px;top:-4px;width:7px;height:7px;background:#fff;border:1px solid #fff;border-radius:50%}.depth-line b{position:absolute;right:9px;top:-12px;color:#d9f5ff;font-size:8px;font-weight:500}.line-one{top:24%}.line-two{top:54%}.line-three{top:82%}.line-two.active{border-color:var(--yellow);border-top-width:2px}.line-two.active b{color:#ffe27a}.buoy-art{position:absolute;left:48%;top:3px;width:76px;height:188px;transform:translateX(-50%);z-index:3}.antenna-art{position:absolute;top:0;left:36px;width:4px;height:21px;border-radius:5px;background:#171e24}.buoy-top-art{position:absolute;top:18px;left:3px;width:70px;height:21px;background:var(--yellow);border:3px solid #d5a900;border-radius:50% 50% 24% 24%;box-shadow:inset 0 -4px #d69f00}.buoy-body-art{position:absolute;top:30px;left:0;width:76px;height:38px;border-radius:7px 7px 19px 19px;background:linear-gradient(180deg,#fbd321 0 46%,#202b33 47% 100%);border:2px solid #e1b400}.buoy-body-art:after{content:"";position:absolute;left:14px;right:14px;top:18px;height:3px;background:#a6f5ff;box-shadow:0 0 7px #80eaff}.sensor-cable{position:absolute;top:67px;left:37px;height:83px;border-left:2px solid #c4d5db}.sensor-art{position:absolute;top:143px;left:26px;width:24px;height:39px;border:3px solid #b8c8cc;border-radius:8px;background:linear-gradient(90deg,#172b36,#5b7d89,#142a35)}.depth-scale{position:absolute;left:8px;bottom:7px;right:8px;display:flex;justify-content:space-between;color:#c4e6ef;font-size:8px}.depth-legend{display:flex;justify-content:space-between;align-items:center;padding:10px 2px 0;color:#8a979f;font-size:9px}.depth-legend span{display:flex;align-items:center;gap:6px}.depth-dot{width:7px;height:7px;background:var(--yellow);border-radius:50%}.depth-legend strong{font:600 12px "Space Grotesk";color:#293a45}.depth-actions{display:flex;align-items:center;justify-content:space-between;margin-top:10px;color:#7e8c95;font-size:9px}.depth-actions .select-control{padding:7px 23px 7px 8px}.table-panel{margin-bottom:14px}.text-button{border:0;background:transparent;color:#997500;font-size:9px;font-weight:700}.table-scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#96a1a8;font-size:8px;letter-spacing:.6px;font-weight:700;padding:10px 11px;border-bottom:1px solid var(--line)}td{padding:11px;color:#53616a;font-size:9px;border-bottom:1px solid #f0f3f5}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fffbee}.table-status{padding:4px 7px;border-radius:20px;font-size:8px;font-weight:700}.table-status.good{background:var(--green-pale);color:var(--green)}.table-status.warning{background:var(--amber-pale);color:var(--amber)}.table-status.critical{background:var(--red-pale);color:var(--red)}.footer{display:flex;justify-content:space-between;gap:12px;color:#a0aab0;font-size:8px;padding:13px 2px 5px}.footer .live-dot{width:6px;height:6px;margin-right:5px}.depth-config-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}.depth-config-card{display:flex;align-items:center;gap:14px;position:relative;overflow:hidden}.config-index{font:700 22px "Space Grotesk";color:#d6b000}.depth-config-card small{font-size:8px;letter-spacing:1px;color:#8a979f;font-weight:700}.depth-config-card h3{font:700 23px "Space Grotesk";margin:4px 0}.depth-config-card p{font-size:9px;color:#9ba5ac;margin:0}.config-marker{position:absolute;width:60px;height:60px;border-radius:50%;background:#fff7d9;right:-20px;top:-20px}.comparison-panel{margin-bottom:14px}.comparison-chart{height:270px;margin-top:18px}.comparison-legend{display:flex;gap:20px;font-size:9px;color:#788791}.comparison-legend span{display:flex;align-items:center;gap:7px}.alert-summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.alert-summary{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;display:flex;align-items:center;gap:12px}.alert-summary-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:17px}.alert-summary-icon.red{background:var(--red-pale);color:var(--red)}.alert-summary-icon.amber{background:var(--amber-pale);color:var(--amber)}.alert-summary-icon.green{background:var(--green-pale);color:var(--green)}.alert-summary small{display:block;font-size:8px;color:#9aa5ab;letter-spacing:.8px;font-weight:700}.alert-summary strong{display:block;font:700 21px "Space Grotesk";margin-top:3px}.alert-list{display:grid}.alert-row{display:grid;grid-template-columns:34px 1.4fr 1fr 1fr 100px;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid #edf1f3}.alert-row:last-child{border:0}.alert-row-icon{width:29px;height:29px;border-radius:9px;display:grid;place-items:center;font-weight:700}.alert-row-icon.critical{background:var(--red-pale);color:var(--red)}.alert-row-icon.warning{background:var(--amber-pale);color:var(--amber)}.alert-row-icon.normal{background:var(--green-pale);color:var(--green)}.alert-row strong{font-size:10px;display:block}.alert-row small{font-size:8px;color:#9aa5ac;display:block;margin-top:3px}.alert-row .alert-value{font:600 11px "Space Grotesk"}.alert-row time{font-size:9px;color:#89969f}.alert-level{justify-self:end;font-size:8px;font-weight:700;padding:5px 7px;border-radius:20px}.alert-level.critical{color:var(--red);background:var(--red-pale)}.alert-level.warning{color:var(--amber);background:var(--amber-pale)}.alert-level.normal{color:var(--green);background:var(--green-pale)}.thresholds-panel{margin-top:14px}.editable-label{font-size:8px;letter-spacing:.8px;color:#9a7800;background:#fff6d7;border-radius:5px;padding:6px 8px;font-weight:700}.threshold-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.threshold-item{border:1px solid var(--line);border-radius:10px;padding:11px}.threshold-item label{font-size:9px;font-weight:700;display:block;margin-bottom:8px}.threshold-inputs{display:flex;gap:5px;align-items:center}.threshold-inputs input{width:50%;min-width:0;border:1px solid #e3e9ec;border-radius:6px;padding:7px 5px;font-size:10px;color:#35434c}.threshold-inputs span{color:#a0aab0}.threshold-note{font-size:9px;color:#9aa5ac;line-height:1.5;margin:13px 0 0}.system-hero{display:grid;grid-template-columns:1fr;min-height:255px;overflow:hidden;background:linear-gradient(110deg,#111c24,#213746);color:white;padding:0;margin-bottom:14px}.system-hero-copy{padding:30px}.system-hero-copy .eyebrow{color:#c6b15b}.system-hero-copy h2{font:700 26px "Space Grotesk";letter-spacing:-.8px;margin:13px 0}.system-hero-copy h2 em{color:var(--yellow);font-style:normal}.system-hero-copy p{font-size:10px;line-height:1.6;color:#aab8c0;max-width:310px}.system-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}.system-chips span{font-size:8px;color:#e4e9ec;border:1px solid #52616a;border-radius:30px;padding:6px 9px}.system-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}.system-card{display:flex;gap:12px;align-items:center;padding:14px}.system-card-icon{width:36px;height:36px;border-radius:10px;background:var(--yellow-pale);color:#9a7900;display:grid;place-items:center;font-size:19px}.system-card small{font-size:8px;color:#94a0a7;letter-spacing:.6px;font-weight:700}.system-card h3{font:600 12px "Space Grotesk";margin:5px 0}.system-card h3 .live-dot{margin-right:4px}.system-card p{font-size:8px;color:#9aa5ac;margin:0}.component-list{display:grid}.component-list>div{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #eff2f4}.component-list>div:last-child{border:0}.component-list>div>b{font:600 10px "Space Grotesk";color:#c19d00}.component-list span{flex:1}.component-list strong{display:block;font-size:10px}.component-list small{display:block;font-size:8px;color:#9aa5ac;margin-top:3px}.component-ok{font-style:normal;color:#a17e00;background:#fff8dc;border-radius:5px;padding:5px 6px;font-size:8px}.device-settings{display:grid;gap:12px}.device-settings label{display:grid;gap:6px;color:#687780;font-size:9px}.device-settings input,.device-settings select{border:1px solid #e3e9ec;border-radius:7px;padding:9px;color:#3e4d57;background:#fff}.device-settings>small{font-size:8px;color:#9ba5ab}.connection-label{font-size:9px;color:#16875f;display:flex;align-items:center;gap:7px}.toast-stack{position:fixed;right:20px;bottom:20px;z-index:50;display:grid;gap:8px}.toast{background:#172630;color:#fff;border-left:4px solid var(--yellow);padding:12px 15px;border-radius:9px;box-shadow:0 10px 35px #0003;min-width:240px;max-width:350px;font-size:10px;animation:fadein .2s}.toast strong{display:block;font-size:11px;margin-bottom:3px}.alarm-overlay{position:fixed;right:20px;top:78px;z-index:60;display:none;max-width:min(430px,calc(100vw - 30px))}.alarm-overlay.show{display:block;animation:fadein .25s}.alarm-box{display:flex;gap:12px;align-items:center;background:white;border:1px solid #f0c2bd;border-left:5px solid var(--red);padding:13px;border-radius:12px;box-shadow:0 15px 40px #14212c24}.alarm-symbol{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--red-pale);color:var(--red);font-weight:700;font-size:18px}.alarm-box strong{font-size:11px}.alarm-box p{font-size:9px;color:#7e8a91;margin:4px 0 0;line-height:1.4}.alarm-box button{border:0;background:transparent;color:#87939b;font-size:20px;margin-left:auto;align-self:flex-start}.dark-mode{--canvas:#101820;--white:#1c2933;--ink:#e6edf1;--line:#2c3a44;--muted:#a0adb6;--shadow:0 8px 24px #0002}.dark-mode .topbar,.dark-mode .overview-strip,.dark-mode .metric-card,.dark-mode .panel,.dark-mode .alert-summary,.dark-mode .select-control,.dark-mode .number-control,.dark-mode .button-ghost,.dark-mode .icon-button{background:#1c2933;color:#e5edf1;border-color:#2d3b45}.dark-mode h1,.dark-mode .breadcrumb strong,.dark-mode .metric-value strong,.dark-mode .overview-stat strong,.dark-mode .overview-main strong,.dark-mode .depth-legend strong{color:#e7edf1}.dark-mode .overview-main,.dark-mode .overview-stat{border-color:#34434d}.dark-mode td{color:#c2cdd4;border-color:#2d3b45}.dark-mode th{border-color:#34434d}.dark-mode .threshold-item{border-color:#34434d}.dark-mode .threshold-inputs input,.dark-mode .device-settings input,.dark-mode .device-settings select{background:#15212a;color:#e4edf2;border-color:#34434d}.dark-mode .footer{color:#72818b}
+@media(max-width:1250px){.metric-grid{grid-template-columns:repeat(3,1fr)}.overview-strip{grid-template-columns:1.4fr 1fr 1fr}.overview-stat:last-child{display:none}.threshold-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0)}.main-area{margin-left:0}.mobile-menu{display:block;border:0;background:transparent;font-size:19px;color:#43525d}.topbar{padding:0 18px;gap:10px}.page-content{padding:22px 18px}.overview-strip{grid-template-columns:1.3fr 1fr}.overview-stat:nth-child(3){display:none}.two-col{grid-template-columns:1fr}.system-hero{grid-template-columns:1fr}.system-card-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.topbar{height:57px;padding:0 13px}.breadcrumb{font-size:9px;gap:6px}.topbar-right{gap:8px}.demo-pill{font-size:0;padding:8px}.demo-pill .live-dot{width:7px;height:7px}.top-time{display:none}.page-content{padding:18px 12px}.page-heading{align-items:flex-start;gap:12px;flex-direction:column}.page-heading h1{font-size:25px}.heading-actions{width:100%}.heading-actions .button{flex:1;justify-content:center}.overview-strip{grid-template-columns:1fr 1fr;padding:13px;gap:13px}.overview-main{grid-column:1/-1;border:0;border-bottom:1px solid var(--line);padding-bottom:12px}.overview-stat{padding-left:0;border:0}.overview-stat:nth-child(3){display:block}.overview-stat:last-child{display:block}.section-toolbar{align-items:flex-start;gap:12px;flex-direction:column}.toolbar-controls{width:100%;flex-wrap:wrap}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.metric-card{padding:11px}.metric-value strong{font-size:25px}.metric-name{font-size:9px}.metric-meta{font-size:7px}.metric-meta b{font-size:7px}.metric-foot{font-size:7px}.panel{padding:13px}.panel-heading{align-items:flex-start}.depth-config-grid{grid-template-columns:1fr}.depth-config-card{padding:13px}.alert-summary-grid{gap:7px}.alert-summary{padding:10px;gap:7px}.alert-summary-icon{width:27px;height:27px}.alert-summary small{font-size:7px}.alert-summary strong{font-size:17px}.alert-row{grid-template-columns:30px 1fr 70px;gap:7px}.alert-row time{display:none}.alert-level{grid-column:3;grid-row:1}.threshold-grid{grid-template-columns:repeat(2,1fr)}.system-hero{grid-template-columns:1fr}.system-hero-copy{padding:20px}.system-card-grid{grid-template-columns:1fr 1fr;gap:7px}.system-card{padding:10px;gap:8px}.system-card-icon{width:30px;height:30px}.footer{flex-direction:column;gap:5px}.refresh-state{margin-left:0}.toolbar-controls .compact-label{width:100%}.comparison-chart{height:220px}.large-chart-wrap{height:175px}}</style>
+<style>
+.threshold-inputs input{background:#fff;color:#172b36;color-scheme:light;border:1px solid #8497a3;font-size:13px}
+.threshold-inputs input:focus{outline:2px solid #d6a600;outline-offset:2px}
+.threshold-save{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px;background:var(--canvas);border:1px solid var(--line);border-radius:10px}
+.threshold-save label{display:grid;gap:5px;font-weight:600}
+.threshold-save input{background:#fff;color:#172b36;color-scheme:light;border:1px solid #8497a3;border-radius:6px;padding:9px 12px}
+.dark-mode .threshold-inputs input,.dark-mode .threshold-save input{background:#15212a;color:#e4edf2;color-scheme:dark;border-color:#71838f}
+</style>
+<style>
+body:not(.device-online) .live-dot{background:#82919b;box-shadow:none;animation:none}
+.status-badge.missing,.table-status.missing{background:#e4e9ed;color:#435660}
+</style>
+<style>
+.password-settings{margin:0 0 16px;border:1px solid var(--line);border-radius:10px;padding:12px}
+.password-settings summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.password-settings .threshold-save{margin:12px 0 0}
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FishMon365 inicio">
+        <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 23c5-7 10-7 15 0s10 7 15 0M8 15c4-4 8-4 12 0s8 4 12 0" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="20" cy="29" r="2.3" fill="currentColor"/></svg></span>
+        <span><strong>FishMon365</strong><small>WATER INTELLIGENCE</small></span>
+      </a>
+      <div class="sidebar-label">PLATAFORMA</div>
+      <nav class="nav-list" aria-label="Navegación principal">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span> Dashboard general</button>
+        <button class="nav-item" data-view="depth"><span class="nav-icon">⌁</span> Monitoreo por profundidad</button>
+        <button class="nav-item" data-view="alerts"><span class="nav-icon">♧</span> Alertas e historial <b class="nav-count" id="alertCount">0</b></button>
+        <button class="nav-item" data-view="system"><span class="nav-icon">⌘</span> Estado del sistema</button>
+      </nav>
+      <div class="sidebar-label sidebar-label-gap">DISPOSITIVO</div>
+      <div class="device-mini">
+        <div class="device-mini-top"><span class="live-dot"></span><strong>FM-01 · Boya IoT</strong></div>
+        <small id="sidebarConnection">Esperando mediciones</small>
+      </div>
+      </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span>FishMon365</span><b>/</b><strong id="breadcrumbCurrent">Dashboard general</strong></div>
+        <div class="topbar-right">
+          <span class="demo-pill"><span class="live-dot"></span> DATOS REALES</span>
+          <span class="top-time" id="clock">--:--:--</span>
+          <button class="icon-button" id="themeToggle" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> AQUACULTURE INTELLIGENCE SYSTEM</div>
+            <h1 id="pageTitle">Calidad del agua <span class="heading-dot">.</span></h1>
+            <p id="pageSubtitle">Supervisión inteligente de las condiciones del estanque en tiempo real.</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-ghost" id="notificationButton">♧ <span>Activar alarmas</span></button><button class="button button-ghost" id="pauseButton">Ⅱ <span>Pausar actualización</span></button>
+            <button class="button button-yellow" id="exportButton">↓ <span>Exportar datos</span></button>
+          </div>
+        </section>
+
+        <section class="overview-strip">
+          <div class="overview-main">
+            <div class="overview-icon">⌁</div>
+            <div><small>ESTADO GENERAL DEL AGUA</small><strong id="overallStatus">Esperando mediciones</strong><span id="overallDescription">Sin lecturas recibidas</span></div>
+          </div>
+          <div class="overview-stat"><small>PROFUNDIDAD ACTIVA</small><strong id="activeDepthTop">1.50 <i>m</i></strong><span id="activeDepthName">Media agua</span></div>
+          <div class="overview-stat"><small>ÚLTIMA ACTUALIZACIÓN</small><strong id="lastUpdate">--:--:--</strong><span>Actualización automática</span></div>
+          <div class="overview-stat"><small>ALERTAS ACTIVAS</small><strong id="activeAlertsTop">0</strong><span id="alertStatusText">Sin mediciones</span></div>
+        </section>
+
+        <section class="view-panel active" id="view-dashboard">
+          <div class="section-toolbar">
+            <div><h2>Panel de monitoreo</h2><p>Indicadores principales de calidad del agua</p></div>
+            <div class="toolbar-controls">
+              <label class="compact-label" for="depthSelect">PROFUNDIDAD</label>
+              <select id="depthSelect" class="select-control"><option value="surface">Superficie</option><option value="middle" selected>Media agua</option><option value="bottom">Fondo</option></select>
+              <span class="refresh-state"><span class="live-dot"></span> <span id="refreshLabel">Actualizando</span></span>
+            </div>
+          </div>
+
+          <div class="metric-grid" id="metricGrid">
+            <article class="metric-card" data-metric="do"><div class="metric-head"><span class="metric-symbol oxygen">O₂</span><span class="status-badge" id="status-do">Sin datos</span></div><div class="metric-name">Oxígeno disuelto</div><div class="metric-value"><strong id="value-do">—</strong><span>mg/L</span></div><div class="metric-meta">Rango de referencia <b id="range-do">6.0–8.5 mg/L</b></div><div class="metric-chart"><svg id="spark-do" viewBox="0 0 150 42" preserveAspectRatio="none"></svg></div><div class="metric-foot"><span id="trend-do">—</span><span>Últimos registros</span></div></article>
+            <article class="metric-card" data-metric="temp"><div class="metric-head"><span class="metric-symbol temperature">°C</span><span class="status-badge" id="status-temp">Sin datos</span></div><div class="metric-name">Temperatura</div><div class="metric-value"><strong id="value-temp">—</strong><span>°C</span></div><div class="metric-meta">Rango de referencia <b id="range-temp">9–14 °C</b></div><div class="metric-chart"><svg id="spark-temp" viewBox="0 0 150 42" preserveAspectRatio="none"></svg></div><div class="metric-foot"><span id="trend-temp">—</span><span>Últimos registros</span></div></article>
+            <article class="metric-card" data-metric="ph"><div class="metric-head"><span class="metric-symbol ph">pH</span><span class="status-badge" id="status-ph">Sin datos</span></div><div class="metric-name">Potencial de hidrógeno</div><div class="metric-value"><strong id="value-ph">—</strong><span>pH</span></div><div class="metric-meta">Rango de referencia <b id="range-ph">6.5–8.0</b></div><div class="metric-chart"><svg id="spark-ph" viewBox="0 0 150 42" preserveAspectRatio="none"></svg></div><div class="metric-foot"><span id="trend-ph">—</span><span>Últimos registros</span></div></article>
+            <article class="metric-card" data-metric="turbidity"><div class="metric-head"><span class="metric-symbol turbidity">◈</span><span class="status-badge" id="status-turbidity">Sin datos</span></div><div class="metric-name">Turbidez</div><div class="metric-value"><strong id="value-turbidity">—</strong><span>NTU</span></div><div class="metric-meta">Rango de referencia <b id="range-turbidity">5–20 NTU</b></div><div class="metric-chart"><svg id="spark-turbidity" viewBox="0 0 150 42" preserveAspectRatio="none"></svg></div><div class="metric-foot"><span id="trend-turbidity">—</span><span>Últimos registros</span></div></article>
+            <article class="metric-card" data-metric="conductivity"><div class="metric-head"><span class="metric-symbol conductivity">ϟ</span><span class="status-badge" id="status-conductivity">Sin datos</span></div><div class="metric-name">Conductividad</div><div class="metric-value"><strong id="value-conductivity">—</strong><span>μS/cm</span></div><div class="metric-meta">Rango de referencia <b id="range-conductivity">20–500 μS/cm</b></div><div class="metric-chart"><svg id="spark-conductivity" viewBox="0 0 150 42" preserveAspectRatio="none"></svg></div><div class="metric-foot"><span id="trend-conductivity">—</span><span>Últimos registros</span></div></article>
+          </div>
+
+          <div class="content-grid two-col">
+            <article class="panel chart-panel">
+              <div class="panel-heading"><div><h3>Tendencia de parámetros</h3><p>Comportamiento de las últimas lecturas</p></div><select id="trendMetric" class="select-control small-select"><option value="do">Oxígeno disuelto</option><option value="temp">Temperatura</option><option value="ph">pH</option><option value="turbidity">Turbidez</option><option value="conductivity">Conductividad</option></select></div>
+              <div class="chart-legend"><span><i class="legend-dot blue"></i><b id="trendLegend">Oxígeno disuelto</b></span><span class="legend-muted">Línea de medición</span></div>
+              <div class="large-chart-wrap"><svg id="mainChart" viewBox="0 0 720 230" preserveAspectRatio="none" role="img" aria-label="Gráfico de tendencia de mediciones"></svg></div>
+              <div class="chart-axis"><span>Registro más antiguo</span><span>Orden de recepción</span><span>Registro más reciente</span></div>
+            </article>
+            <article class="panel depth-panel">
+              <div class="panel-heading"><div><h3>Perfil de profundidad</h3><p>Posicionamiento automático del sensor</p></div><span class="tag-dark">FM-01</span></div>
+              <div class="depth-visual">
+                <div class="depth-water"><div class="water-shimmer"></div><div class="depth-line line-one"><span></span><b id="z1Label">0.30 m</b></div><div class="depth-line line-two active"><span></span><b id="z2Label">1.50 m</b></div><div class="depth-line line-three"><span></span><b id="z3Label">2.40 m</b></div><div class="buoy-art"><div class="antenna-art"></div><div class="buoy-top-art"></div><div class="buoy-body-art"></div><div class="sensor-cable"></div><div class="sensor-art"></div></div><div class="depth-scale"><span>0 m</span><span id="totalDepthLabel">3.00 m</span></div></div>
+                <div class="depth-legend"><span><i class="depth-dot"></i> Posición calculada</span><strong id="depthNow">1.50 m</strong></div>
+              </div>
+              <div class="depth-actions"><label for="quickDepth">Nivel de medición</label><select id="quickDepth" class="select-control"><option value="surface">Superficie · 10%</option><option value="middle" selected>Media agua · 50%</option><option value="bottom">Fondo · 80%</option></select></div>
+            </article>
+          </div>
+
+          <article class="panel table-panel">
+            <div class="panel-heading"><div><h3>Últimas mediciones</h3><p>Registro reciente de calidad del agua</p></div><button class="text-button" data-go="alerts">Ver alertas →</button></div>
+            <div class="table-scroll"><table><thead><tr><th>HORA</th><th>PROFUNDIDAD</th><th>OXÍGENO</th><th>TEMPERATURA</th><th>pH</th><th>TURBIDEZ</th><th>CONDUCTIVIDAD</th><th>ESTADO</th></tr></thead><tbody id="recentTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view-panel" id="view-depth">
+          <div class="section-toolbar"><div><h2>Comparación multinivel</h2><p>Análisis de las condiciones del agua en la columna de agua</p></div><div class="toolbar-controls"><label class="compact-label" for="totalDepth">PROFUNDIDAD TOTAL (m)</label><input class="number-control" type="number" id="totalDepth" min="0.5" max="100" step="0.1" value="3.0"><button class="button button-yellow button-small" id="calculateDepths">Calcular niveles</button></div></div>
+          <div class="depth-config-grid">
+            <article class="panel depth-config-card"><span class="config-index">01</span><div><small>SUPERFICIE</small><h3 id="calcZ1">0.30 m</h3><p>Margen superficial · 0.30 m</p></div><span class="config-marker"></span></article>
+            <article class="panel depth-config-card"><span class="config-index">02</span><div><small>MEDIA AGUA</small><h3 id="calcZ2">1.50 m</h3><p>50% de la profundidad total</p></div><span class="config-marker"></span></article>
+            <article class="panel depth-config-card"><span class="config-index">03</span><div><small>FONDO</small><h3 id="calcZ3">2.40 m</h3><p>80% de la profundidad total</p></div><span class="config-marker"></span></article>
+          </div>
+          <div class="panel comparison-panel"><div class="panel-heading"><div><h3>Comparación por parámetro</h3><p>Selecciona una variable para comparar los tres niveles</p></div><select id="compareMetric" class="select-control"><option value="do">Oxígeno disuelto</option><option value="temp">Temperatura</option><option value="ph">pH</option><option value="turbidity">Turbidez</option><option value="conductivity">Conductividad</option></select></div><div class="large-chart-wrap comparison-chart"><svg id="compareChart" viewBox="0 0 900 300" preserveAspectRatio="none"></svg></div><div class="comparison-legend"><span><i class="legend-dot blue"></i> Superficie</span><span><i class="legend-dot yellow"></i> Media agua</span><span><i class="legend-dot teal"></i> Fondo</span></div></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h3>Resumen de mediciones por profundidad</h3><p>Últimas mediciones recibidas</p></div></div><div class="table-scroll"><table><thead><tr><th>PROFUNDIDAD</th><th>POSICIÓN (m)</th><th>OXÍGENO (mg/L)</th><th>TEMP. (°C)</th><th>pH</th><th>TURBIDEZ (NTU)</th><th>CONDUCTIVIDAD (μS/cm)</th></tr></thead><tbody id="depthTable"></tbody></table></div></article>
+        </section>
+
+        <section class="view-panel" id="view-alerts">
+          <div class="section-toolbar"><div><h2>Centro de alertas</h2><p>Eventos detectados por los límites de referencia configurados</p></div><div class="toolbar-controls"><select id="alertFilter" class="select-control"><option value="all">Todas las alertas</option><option value="critical">Críticas</option><option value="warning">Advertencias</option><option value="normal">Registros normales</option></select><button class="button button-ghost button-small" id="clearAlerts">Limpiar historial</button></div></div>
+          <div class="alert-summary-grid"><div class="alert-summary"><span class="alert-summary-icon red">!</span><div><small>CRÍTICAS</small><strong id="criticalCount">0</strong></div></div><div class="alert-summary"><span class="alert-summary-icon amber">△</span><div><small>ADVERTENCIAS</small><strong id="warningCount">0</strong></div></div><div class="alert-summary"><span class="alert-summary-icon green">✓</span><div><small>REGISTROS NORMALES</small><strong id="normalCount">0</strong></div></div></div>
+          <article class="panel table-panel"><div class="panel-heading"><div><h3>Historial de eventos</h3><p>Las alertas se generan al cruzar los límites de referencia</p></div><span class="tag-dark" id="eventTotal">0 eventos</span></div><div id="alertList" class="alert-list"></div></article>
+          <article class="panel thresholds-panel">
+            <div class="panel-heading"><div><h3>Límites de referencia</h3><p>Modifica los valores y confirma con tu contraseña para guardarlos.</p></div><span class="editable-label">EDITABLE</span></div>
+            <form class="threshold-save" id="thresholdSave">
+              <label for="thresholdPassword">Contraseña de confirmación
+                <input type="password" id="thresholdPassword" autocomplete="off" required placeholder="Escribe la contraseña">
+              </label>
+              <button type="submit" class="button button-yellow">Guardar límites</button>
+              <span id="thresholdFeedback" role="status"></span>
+            </form>
+            <details class="password-settings">
+              <summary>Cambiar contraseña</summary>
+              <form class="threshold-save" id="passwordChange">
+                <label>Contraseña actual<input type="password" id="currentPassword" autocomplete="current-password" maxlength="128" required></label>
+                <label>Nueva contraseña<input type="password" id="newPassword" autocomplete="new-password" minlength="6" maxlength="128" required></label>
+                <label>Confirmar nueva contraseña<input type="password" id="repeatPassword" autocomplete="new-password" minlength="6" maxlength="128" required></label>
+                <button class="button button-yellow" type="submit">Actualizar contraseña</button>
+                <span id="passwordFeedback" role="status"></span>
+              </form>
+            </details>
+            <div class="threshold-grid" id="thresholdGrid"></div>
+            <p class="threshold-note">Los límites son valores de referencia configurables. Antes de utilizar el sistema en un criadero real, deben validarse con criterios técnicos y fuentes apropiadas para trucha arco iris.</p>
+          </article>
+        </section>
+
+        <section class="view-panel" id="view-system">
+          <div class="section-toolbar"><div><h2>Estado del sistema</h2><p>Supervisión de los módulos electrónicos y de comunicación</p></div><span class="connection-label"><span class="live-dot"></span> <span id="systemConnection">Esperando datos</span></span></div>
+          <div class="system-hero panel"><div class="system-hero-copy"><span class="eyebrow">FISHMON365 · FM-01</span><h2>Unidad de monitoreo<br><em>multiparámetro</em></h2><p>Arquitectura conceptual de boya flotante y módulo sumergible móvil.</p><div class="system-chips"><span>ESP32 + ESP-NOW</span><span>Arduino Nano</span><span>5 sensores</span></div></div></div>
+          <div class="system-card-grid">
+            <div class="panel system-card"><div class="system-card-icon">⌁</div><div><small>MÓDULO FLOTANTE</small><h3><span class="live-dot"></span> <span id="floatStatus">Sin datos</span></h3><p>Unidad de control y comunicación</p></div></div>
+            <div class="panel system-card"><div class="system-card-icon">▤</div><div><small>MÓDULO SUMERGIBLE</small><h3><span class="live-dot"></span> <span id="sensorStatus">Sin datos</span></h3><p>Unidad de sensado</p></div></div>
+            <div class="panel system-card"><div class="system-card-icon">⌁</div><div><small>COMUNICACIÓN ESP-NOW / INTERNET</small><h3><span class="live-dot"></span> <span id="linkStatus">Sin datos</span></h3><p>Estado inferido de la recepción de mediciones</p></div></div>
+          </div>
+          <div class="content-grid two-col"><article class="panel"><div class="panel-heading"><div><h3>Componentes principales</h3><p>Arquitectura del prototipo</p></div></div><div class="component-list"><div><b>01</b><span><strong>Arduino Nano ATmega328P</strong><small>Adquisición de datos de sensores</small></span><i class="component-ok">Conceptual</i></div><div><b>02</b><span><strong>ESP32 + ESP-NOW</strong><small>Transmisión inalámbrica</small></span><i class="component-ok">Conceptual</i></div><div><b>03</b><span><strong>Motorreductor y encoder</strong><small>Posicionamiento vertical</small></span><i class="component-ok">Conceptual</i></div></div></article><article class="panel"><div class="panel-heading"><div><h3>Parámetros del dispositivo</h3><p>Configuración de visualización</p></div></div><div class="device-settings"><label>Profundidad total del estanque (m)<input type="number" id="systemDepth" value="3.0" min="0.5" max="100" step="0.1"></label><label>Intervalo de actualización<select id="updateInterval"><option value="3">3 segundos</option><option value="5" selected>5 segundos</option><option value="10">10 segundos</option></select></label><button class="button button-yellow" id="saveSettings">Guardar configuración</button><small id="settingsMessage">Configuración de visualización local.</small></div></article></div>
+        </section>
+
+        <footer class="footer"><span>© 2026 FishMon365 · Water Intelligence</span><span><i class="live-dot"></i> Plataforma de monitoreo</span><span>Mediciones recibidas del dispositivo</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="alarm-overlay" id="alarmOverlay" aria-live="assertive"><div class="alarm-box"><div class="alarm-symbol">!</div><div><strong id="alarmTitle">Alerta de calidad del agua</strong><p id="alarmMessage">Se ha superado un límite de referencia.</p></div><button id="dismissAlarm" aria-label="Cerrar alerta">×</button></div></div>
+  <script>// Datos recibidos de la API de FishMon365.
+const metricConfig = {
+  do:{label:"Oxígeno disuelto",unit:"mg/L",min:6,max:8.5,decimals:1,base:7.4,step:.12},
+  temp:{label:"Temperatura",unit:"°C",min:9,max:14,decimals:1,base:11.8,step:.16},
+  ph:{label:"pH",unit:"pH",min:6.5,max:8,decimals:1,base:7.1,step:.05},
+  turbidity:{label:"Turbidez",unit:"NTU",min:5,max:20,decimals:0,base:12,step:.8},
+  conductivity:{label:"Conductividad",unit:"μS/cm",min:20,max:500,decimals:0,base:240,step:5}
+};
+const depthConfig = {surface:{label:"Superficie",factor:.10},middle:{label:"Media agua",factor:.50},bottom:{label:"Fondo",factor:.80}};
+let totalDepth=3, selectedDepth="middle", paused=false, intervalMs=5000, timer=null;
+let current={surface:{},middle:{},bottom:{}}, history={surface:{},middle:{},bottom:{}}, eventLog=[];
+let normalCount=0, lastAlarmAt={}, records={surface:[],middle:[],bottom:[]}, loading=false, reloadRequested=false, lastEventIds=new Set(), firstLoad=true;
+
+const $=id=>document.getElementById(id);
+function confirmChange(action){return window.prompt("Introduce la contraseña para confirmar: "+action);}
+const fmt=(v,k)=>Number.isFinite(v)?Number(v).toFixed(metricConfig[k].decimals):"—";
+async function api(path,options={}){
+  const response=await fetch(path,{cache:"no-store",...options,headers:{"Content-Type":"application/json",...options.headers}});
+  if(!response.ok){let message="Error "+response.status;try{const data=await response.json();if(typeof data.detail==="string")message=data.detail;}catch{}throw new Error(message);}
+  return response.json();
+}
+const localTime=value=>new Date(value).toLocaleString("es-PE",{hour12:false});
+const latestRecord=d=>records[d].at(-1);
+const readingDepth=d=>latestRecord(d)?.depth_m;
+const depthLabel=d=>Number.isFinite(readingDepth(d))?readingDepth(d).toFixed(2)+" m":"—";
+const nowTime=()=>new Date().toLocaleTimeString("es-PE",{hour12:false});
+const stamp=()=>new Date().toLocaleString("es-PE",{hour12:false});
+const depthValue=key=>key==="surface"?Math.min(.30,totalDepth*.10):totalDepth*depthConfig[key].factor;
+
+function calculateDepths(){
+  const input=parseFloat($("totalDepth").value);
+  if(!Number.isFinite(input)||input<.5||input>100){toast("Profundidad no válida","Introduce un valor entre 0.5 y 100 metros.");return;}
+  totalDepth=input;
+  const z1=depthValue("surface"),z2=depthValue("middle"),z3=depthValue("bottom");
+  $("calcZ1").textContent=z1.toFixed(2)+" m";$("calcZ2").textContent=z2.toFixed(2)+" m";$("calcZ3").textContent=z3.toFixed(2)+" m";
+  $("z1Label").textContent=z1.toFixed(2)+" m";$("z2Label").textContent=z2.toFixed(2)+" m";$("z3Label").textContent=z3.toFixed(2)+" m";
+  $("totalDepthLabel").textContent=totalDepth.toFixed(2)+" m";
+  $("systemDepth").value=totalDepth;
+  renderAll();
+  toast("Niveles calculados","Superficie, media agua y fondo actualizados automáticamente.");
+}
+function statusOf(key,value){
+  if(!Number.isFinite(value))return "missing";
+  const c=metricConfig[key],margin=(c.max-c.min)*.07;
+  if(value<c.min-margin||value>c.max+margin)return "critical";
+  if(value<c.min||value>c.max)return "warning";
+  return "good";
+}
+function statusText(s){return ({critical:"Crítico",warning:"Advertencia",good:"Óptimo",missing:"Sin datos",normal:"Normal"})[s]||s;}
+function initialize(){
+  for(const d of Object.keys(depthConfig))for(const k of Object.keys(metricConfig))history[d][k]=[];
+  calculateDepths();
+  updateClock();setInterval(updateClock,1000);startTimer();tick();
+}
+function updateClock(){$("clock").textContent=nowTime();}
+function startTimer(){if(timer)clearInterval(timer);timer=setInterval(tick,intervalMs);}
+async function tick(force=false){
+  if(paused&&!force)return;
+  if(loading){if(force)reloadRequested=true;return;}
+  loading=true;
+  try{
+    const state=await api("/api/estado");
+    if(reloadRequested)return;
+    for(const [k,range] of Object.entries(state.limits))Object.assign(metricConfig[k],range);
+    records=state.history;
+    for(const d of Object.keys(depthConfig)){
+      current[d]=latestRecord(d)||{};
+      for(const k of Object.keys(metricConfig))history[d][k]=records[d].slice(-30).map(r=>r[k]);
+    }
+    eventLog=state.events.map(e=>({...e,depth:depthConfig[e.depth].label,location:e.depth_m.toFixed(2)+" m",time:localTime(e.time),value:fmt(e.value,e.metric)+" "+metricConfig[e.metric].unit}));
+    if(!firstLoad){
+      const fresh=state.events.find(e=>!lastEventIds.has(e.id));
+      if(fresh)showAlarm(metricConfig[fresh.metric].label,fresh.value,fresh.metric,fresh.depth,fresh.severity,fresh.depth_m);
+    }
+    lastEventIds=new Set(state.events.map(e=>e.id));firstLoad=false;
+    const last=Object.values(records).flat().map(r=>r.time).sort().at(-1);
+    const age=last?Date.parse(state.server_time)-Date.parse(last):Infinity;
+    const status=!last?"Esperando mediciones":age>60000?"Sin datos recientes":"Recibiendo datos";
+    document.body.classList.toggle("device-online",Boolean(last)&&age<=60000);
+    for(const id of ["sidebarConnection","systemConnection","floatStatus","sensorStatus","linkStatus","refreshLabel"])$(id).textContent=status;
+    $("lastUpdate").textContent=last?localTime(last):"—";
+    $("alertCount").textContent=eventLog.length;
+    renderAlertList();renderAll();
+  }catch(error){
+    document.body.classList.remove("device-online");
+    for(const id of ["sidebarConnection","systemConnection","floatStatus","sensorStatus","linkStatus","refreshLabel"])$(id).textContent="Servidor no disponible";
+  }finally{loading=false;if(reloadRequested){reloadRequested=false;tick(true);}}
+}
+function renderAll(){renderMetrics();renderSparks();renderMainChart();renderRecentTable();renderDepthTable();renderComparison();renderAlertSummary();updateDepthTop();updateOverall();}
+function renderMetrics(){
+  const d=selectedDepth;
+  Object.keys(metricConfig).forEach(k=>{
+    const c=metricConfig[k],v=current[d][k],s=statusOf(k,v);
+    $("value-"+k).textContent=fmt(v,k);
+    $("status-"+k).textContent=statusText(s);
+    $("status-"+k).className="status-badge "+s;
+    $("range-"+k).textContent=c.min+"–"+c.max+" "+(k==="ph"?"":c.unit);
+    const card=document.querySelector('[data-metric="'+k+'"]');
+    card.classList.toggle("warning",s==="warning");card.classList.toggle("critical",s==="critical");
+    const arr=history[d][k].filter(Number.isFinite),delta=arr.length>1?arr.at(-1)-arr[Math.max(0,arr.length-5)]:null;
+    $("trend-"+k).textContent=delta===null?"—":Math.abs(delta)<c.step*.5?"Estable":(delta>0?"+":"-")+fmt(Math.abs(delta),k)+" "+c.unit;
+  });
+}
+function sparkSvg(values,color="#1688c7"){
+  const valid=values.filter(Number.isFinite);if(!valid.length)return "";
+  const min=Math.min(...valid),max=Math.max(...valid),range=max-min||1;
+  return values.map((v,i)=>Number.isFinite(v)?'<circle cx="'+(i/Math.max(1,values.length-1)*150)+'" cy="'+(36-(v-min)/range*28)+'" r="2" fill="'+color+'"/>':"").join("");
+}
+function renderSparks(){Object.keys(metricConfig).forEach(k=>{$("spark-"+k).innerHTML=sparkSvg(history[selectedDepth][k]);});}
+function chartSvg(series,colors,labels,viewW=720,viewH=230,referenceRange=null){
+  const left=42,right=12,top=12,bottom=22,w=viewW-left-right,h=viewH-top-bottom;
+  const all=series.flat().filter(Number.isFinite);if(!all.length)return '<text x="50%" y="50%" text-anchor="middle" fill="#82919b">Esperando mediciones reales</text>';
+  const rawMin=Math.min(...all),rawMax=Math.max(...all);
+  const min=referenceRange?Math.min(rawMin,referenceRange[0]):rawMin;
+  const max=referenceRange?Math.max(rawMax,referenceRange[1]):rawMax;
+  const pad=(max-min||1)*.2,lo=min-pad,hi=max+pad;
+  let html="";
+  for(let i=0;i<5;i++){let y=top+h*i/4;html+=`<line x1="${left}" y1="${y}" x2="${viewW-right}" y2="${y}" stroke="#e9eef1" stroke-dasharray="3 4"/><text x="0" y="${y+3}" fill="#9aa6ad" font-size="9">${(hi-(hi-lo)*i/4).toFixed(1)}</text>`;}
+  if(referenceRange){
+    referenceRange.forEach((v,i)=>{
+      const y=top+h-(v-lo)/(hi-lo)*h;
+      html+=`<line x1="${left}" y1="${y}" x2="${viewW-right}" y2="${y}" stroke="#d89a24" stroke-width="1.4" stroke-dasharray="6 4"/><text x="${viewW-right-2}" y="${y-4}" text-anchor="end" fill="#b07b18" font-size="8">${i===0?"Límite mínimo":"Límite máximo"} · ${v}</text>`;
+    });
+  }
+  series.forEach((arr,j)=>{
+    const valid=arr.map((v,i)=>({v,i})).filter(p=>Number.isFinite(p.v));
+    if(!valid.length)return;
+    const x=i=>left+i/Math.max(1,arr.length-1)*w,y=v=>top+h-(v-lo)/(hi-lo)*h;
+    for(const p of valid){
+      const previous=arr[p.i-1];
+      if(Number.isFinite(previous))html+='<line x1="'+x(p.i-1)+'" y1="'+y(previous)+'" x2="'+x(p.i)+'" y2="'+y(p.v)+'" stroke="'+colors[j]+'" stroke-width="2.5"/>';
+      html+='<circle cx="'+x(p.i)+'" cy="'+y(p.v)+'" r="3" fill="'+colors[j]+'"/>';
+    }
+  });
+  return html;
+}
+function renderMainChart(){
+  const k=$("trendMetric").value,arr=history[selectedDepth][k];
+  $("trendLegend").textContent=metricConfig[k].label;
+  $("mainChart").innerHTML=chartSvg([arr],["#1688c7"],[],720,230,[metricConfig[k].min,metricConfig[k].max]);
+}
+function renderComparison(){
+  const k=$("compareMetric").value;
+  $("compareChart").innerHTML=chartSvg(["surface","middle","bottom"].map(d=>history[d][k]),["#1688c7","#e9b900","#1b9b9a"],[],900,300,[metricConfig[k].min,metricConfig[k].max]);
+}
+function worstStatus(reading){
+  const states=Object.keys(metricConfig).map(k=>statusOf(k,reading?.[k]));
+  return states.includes("critical")?"critical":states.includes("warning")?"warning":states.includes("missing")?"missing":"good";
+}
+function renderRecentTable(){
+  const rows=records[selectedDepth].slice(-5).reverse().map(r=>'<tr><td>'+localTime(r.time)+'</td><td>'+depthConfig[r.depth].label+' · '+r.depth_m.toFixed(2)+' m</td>'+Object.keys(metricConfig).map(k=>'<td>'+fmt(r[k],k)+'</td>').join("")+'<td><span class="table-status '+worstStatus(r)+'">'+statusText(worstStatus(r))+'</span></td></tr>');
+  $("recentTable").innerHTML=rows.length?rows.join(""):'<tr><td colspan="8">Aún no hay mediciones.</td></tr>';
+}
+function renderDepthTable(){
+  $("depthTable").innerHTML=Object.keys(depthConfig).map(d=>'<tr><td><strong>'+depthConfig[d].label+'</strong></td><td>'+depthLabel(d)+'</td>'+Object.keys(metricConfig).map(k=>'<td>'+fmt(current[d][k],k)+'</td>').join("")+'</tr>').join("");
+}
+function updateDepthTop(){
+  $("activeDepthTop").textContent=depthLabel(selectedDepth);
+  $("activeDepthName").textContent=depthConfig[selectedDepth].label;
+  $("depthNow").textContent=depthValue(selectedDepth).toFixed(2)+" m";
+  document.querySelectorAll(".depth-line").forEach((el,i)=>el.classList.toggle("active",["surface","middle","bottom"][i]===selectedDepth));
+}
+function updateOverall(){
+  const worst=worstStatus(current[selectedDepth]);
+  $("overallStatus").textContent=worst==="missing"?"Datos incompletos":worst==="critical"?"Atención: condición crítica":worst==="warning"?"Revisar parámetros":"Condiciones estables";
+  $("overallDescription").textContent=worst==="missing"?"Esperando lecturas de los sensores":worst==="good"?"Parámetros dentro de los rangos configurados":"Se detectó al menos un parámetro fuera del rango";
+  $("overallStatus").style.color=worst==="critical"?"#d94a4a":worst==="warning"?"#c18418":worst==="good"?"#169b68":"#82919b";
+  const count=Object.keys(depthConfig).reduce((n,d)=>n+Object.keys(metricConfig).filter(k=>["warning","critical"].includes(statusOf(k,current[d][k]))).length,0);
+  $("activeAlertsTop").textContent=count;
+  $("alertStatusText").textContent=count?"Requiere revisión":Object.values(records).some(r=>r.length)?"Sin alertas activas":"Sin mediciones";
+}
+function renderAlertList(){
+  const filter=$("alertFilter").value;
+  const entries=eventLog.filter(e=>filter==="all"||e.severity===filter);
+  $("eventTotal").textContent=entries.length+" eventos";
+  $("alertList").innerHTML=entries.length?entries.map(e=>`<div class="alert-row"><span class="alert-row-icon ${e.severity}">${e.severity==="critical"?"!":e.severity==="warning"?"△":"✓"}</span><span><strong>${e.title}</strong><small>${e.location==="Sistema"?"Sistema":e.depth+" · "+e.location}</small></span><span class="alert-value">${e.value}</span><time>${e.time}</time><span class="alert-level ${e.severity}">${statusText(e.severity)}</span></div>`).join(""):'<p class="empty-state">No hay eventos para este filtro.</p>';
+}
+function renderAlertSummary(){
+  $("criticalCount").textContent=eventLog.filter(e=>e.severity==="critical").length;
+  $("warningCount").textContent=eventLog.filter(e=>e.severity==="warning").length;
+  $("normalCount").textContent=Object.values(records).flat().filter(r=>worstStatus(r)==="good").length;
+}
+function showAlarm(label,value,key,depth,severity,actualDepth){
+  const id=depth+"-"+key,now=Date.now();
+  if(lastAlarmAt[id]&&now-lastAlarmAt[id]<15000)return;
+  lastAlarmAt[id]=now;
+  $("alarmTitle").textContent=severity==="critical"?"ALERTA CRÍTICA · "+label:"ADVERTENCIA · "+label;
+  $("alarmMessage").textContent=depthConfig[depth].label+" ("+actualDepth.toFixed(2)+" m): valor "+fmt(value,key)+" "+metricConfig[key].unit+". Revisa los límites configurados.";
+  $("alarmOverlay").classList.add("show");
+  toast("Alerta de "+statusText(severity).toLowerCase(),label+" fuera del rango de referencia.");
+  if("Notification" in window && Notification.permission==="granted"){
+    new Notification("FishMon365 · "+statusText(severity),{body:label+" · "+depthConfig[depth].label+" ("+actualDepth.toFixed(2)+" m): "+fmt(value,key)+" "+metricConfig[key].unit,tag:id});
+  }
+}
+function toast(title,message){
+  const el=document.createElement("div");el.className="toast";el.innerHTML=`<strong>${title}</strong>${message}`;
+  $("toastStack").appendChild(el);setTimeout(()=>el.remove(),5200);
+}
+function renderThresholds(){
+  $("thresholdGrid").innerHTML=Object.entries(metricConfig).map(([k,c])=>`<div class="threshold-item"><label>${c.label} <span style="color:#9ba5ab;font-weight:400">(${c.unit})</span></label><div class="threshold-inputs"><input type="number" step="any" id="min-${k}" value="${c.min}" aria-label="Mínimo ${c.label}"><span>–</span><input type="number" step="any" id="max-${k}" value="${c.max}" aria-label="Máximo ${c.label}"></div></div>`).join("");
+  $("thresholdSave").onsubmit=async event=>{
+    event.preventDefault();
+    const feedback=$("thresholdFeedback");
+    const limits={};
+    for(const [k,c] of Object.entries(metricConfig)){
+      const lo=$("min-"+k).valueAsNumber,hi=$("max-"+k).valueAsNumber;
+      if(!Number.isFinite(lo)||!Number.isFinite(hi)||lo>=hi){
+        feedback.textContent="Revisa los límites de "+c.label+".";
+        return;
+      }
+      limits[k]={min:lo,max:hi};
+    }
+    try{
+      const result=await api("/api/limites",{method:"PUT",body:JSON.stringify({password:$("thresholdPassword").value,limits})});
+      for(const [k,range] of Object.entries(result.limits))Object.assign(metricConfig[k],range);
+      $("thresholdPassword").value="";
+      feedback.textContent="Límites guardados.";
+      $("alarmOverlay").classList.remove("show");
+      renderAll();await tick(true);
+    }catch(error){feedback.textContent=error.message;}
+  };
+}
+function switchView(view){
+  document.querySelectorAll(".view-panel").forEach(p=>p.classList.toggle("active",p.id==="view-"+view));
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  const names={dashboard:"Dashboard general",depth:"Monitoreo por profundidad",alerts:"Alertas e historial",system:"Estado del sistema"};
+  $("breadcrumbCurrent").textContent=names[view];
+  $("pageTitle").textContent=({dashboard:"Calidad del agua",depth:"Monitoreo multinivel",alerts:"Alertas e historial",system:"Estado del sistema"})[view];
+  $("pageSubtitle").textContent=({dashboard:"Supervisión inteligente de las condiciones del estanque en tiempo real.",depth:"Compara las mediciones y calcula automáticamente la posición del sensor.",alerts:"Identifica eventos y administra los límites de referencia.",system:"Supervisa los módulos y la arquitectura del dispositivo."})[view];
+  $("sidebar").classList.remove("open");
+  if(view==="alerts"){renderAlertList();renderThresholds();}
+  if(view==="depth"){renderDepthTable();renderComparison();}
+}
+document.querySelectorAll(".nav-item").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>switchView(b.dataset.go)));
+$("depthSelect").addEventListener("change",e=>{selectedDepth=e.target.value;$("quickDepth").value=selectedDepth;renderAll();});
+$("quickDepth").addEventListener("change",e=>{selectedDepth=e.target.value;$("depthSelect").value=selectedDepth;renderAll();});
+$("trendMetric").addEventListener("change",renderMainChart);
+$("compareMetric").addEventListener("change",renderComparison);
+$("calculateDepths").addEventListener("click",calculateDepths);
+$("totalDepth").addEventListener("keydown",e=>{if(e.key==="Enter")calculateDepths();});
+$("saveSettings").addEventListener("click",()=>{
+  const proposedDepth=Number($("systemDepth").value);
+  if(!Number.isFinite(proposedDepth)||proposedDepth<0.5||proposedDepth>100){
+    toast("Profundidad no válida","Introduce un valor entre 0.5 y 100 metros.");
+    return;
+  }
+  if(!confirm("Aplicar configuración de visualización local?")){
+    $("systemDepth").value=totalDepth;
+    $("updateInterval").value=intervalMs/1000;
+    return;
+  }
+  $("totalDepth").value=$("systemDepth").value;calculateDepths();
+  intervalMs=Number($("updateInterval").value)*1000;startTimer();
+  $("settingsMessage").textContent="Configuración aplicada localmente · "+nowTime();
+});
+$("notificationButton").addEventListener("click",async()=>{
+  if(!("Notification" in window)){toast("Notificaciones no disponibles","Este navegador no permite notificaciones de escritorio.");return;}
+
+  const permission=await Notification.requestPermission();
+  if(permission==="granted"){toast("Notificaciones activadas","Las alertas aparecerán también como notificaciones del navegador mientras la plataforma esté abierta.");$("notificationButton").innerHTML="✓ <span>Alarmas activadas</span>";}
+  else toast("Permiso no concedido","Puedes activar las notificaciones desde los permisos del navegador.");
+});
+$("pauseButton").addEventListener("click",()=>{
+  paused=!paused;$("pauseButton").textContent=paused?"Reanudar actualización":"Pausar actualización";
+  $("refreshLabel").textContent=paused?"En pausa":"Actualizando";
+  if(!paused)tick();
+});
+$("alertFilter").addEventListener("change",renderAlertList);
+$("clearAlerts").addEventListener("click",async()=>{
+  const password=confirmChange("Eliminar historial de alertas");if(password===null)return;
+  try{await api("/api/alertas/limpiar",{method:"POST",body:JSON.stringify({password})});await tick(true);toast("Historial limpiado","Eventos eliminados.");}catch(error){toast("No se pudo limpiar",error.message);}
+});
+$("dismissAlarm").addEventListener("click",()=>$("alarmOverlay").classList.remove("show"));
+$("themeToggle").addEventListener("click",()=>document.body.classList.toggle("dark-mode"));
+$("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+$("exportButton").addEventListener("click",exportCSV);
+$("passwordChange").addEventListener("submit",async event=>{
+  event.preventDefault();
+  const feedback=$("passwordFeedback"), form=$("passwordChange");
+  const current=$("currentPassword").value, next=$("newPassword").value;
+  if(next!==$("repeatPassword").value){feedback.textContent="Las contraseñas nuevas no coinciden.";return;}
+  const button=form.querySelector("button");
+  button.disabled=true;
+  feedback.textContent="Actualizando contraseña…";
+  try{
+    await api("/api/contrasena",{method:"PUT",body:JSON.stringify({current_password:current,new_password:next})});
+    form.reset();
+    $("thresholdPassword").value="";
+    feedback.textContent="Contraseña actualizada correctamente.";
+  }catch(error){feedback.textContent=error.message;}
+  finally{button.disabled=false;}
+});
+function exportCSV(){window.location.assign("/api/exportar");}
+initialize();</script>
+</body>
+</html>
