@@ -7,7 +7,7 @@ import os
 import secrets
 import sqlite3
 from contextlib import asynccontextmanager, contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal
 from uuid import uuid4
@@ -21,6 +21,8 @@ DATABASE_URL = os.getenv("DATABASE_URL")
 LEVELS = ("surface", "middle", "bottom")
 METRICS = {"do": "Oxígeno disuelto", "temp": "Temperatura", "ph": "pH",
            "turbidity": "Turbidez", "conductivity": "Conductividad"}
+MOTOR_ORDER_TTL = timedelta(minutes=2)   # una orden vieja no se ejecuta (la sonda podria moverse sin que nadie mire)
+MOTOR_MAX_MS = 15000
 DEFAULT_LIMITS = {"do": {"min": 6, "max": 8.5}, "temp": {"min": 9, "max": 14},
                   "ph": {"min": 6.5, "max": 8}, "turbidity": {"min": 5, "max": 20},
                   "conductivity": {"min": 20, "max": 500}}
@@ -59,6 +61,7 @@ def initialize_db():
         q("CREATE TABLE IF NOT EXISTS readings (id TEXT PRIMARY KEY, received_at TEXT NOT NULL, depth TEXT NOT NULL, depth_m DOUBLE PRECISION NOT NULL, payload TEXT NOT NULL)")
         q("CREATE INDEX IF NOT EXISTS readings_depth_time ON readings(depth, received_at)")
         q("CREATE TABLE IF NOT EXISTS events (id TEXT PRIMARY KEY, received_at TEXT NOT NULL, payload TEXT NOT NULL)")
+        q("CREATE TABLE IF NOT EXISTS motor_orders (id TEXT PRIMARY KEY, created_at TEXT NOT NULL, updated_at TEXT NOT NULL, action TEXT NOT NULL, duration_ms INTEGER NOT NULL, level TEXT NOT NULL, status TEXT NOT NULL)")
         q("INSERT INTO settings VALUES (1, ?) ON CONFLICT (id) DO NOTHING", (json.dumps(DEFAULT_LIMITS),))
         if os.getenv("ADMIN_PASSWORD") and not q("SELECT id FROM admin_credential WHERE id=1").fetchone():
             salt, digest = hash_password(os.environ["ADMIN_PASSWORD"])
@@ -138,6 +141,19 @@ class Confirmation(BaseModel):
 class PasswordChange(BaseModel):
     current_password: str = Field(max_length=128)
     new_password: str = Field(min_length=6, max_length=128)
+
+
+class MotorOrder(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    password: str
+    accion: Literal["subir", "bajar"]
+    duracion_ms: int = Field(ge=100, le=MOTOR_MAX_MS)
+    nivel: Literal["surface", "middle", "bottom"]
+
+
+class MotorStatus(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    estado: Literal["recibida", "rechazada", "sin_respuesta"]
 
 
 def hash_password(password, salt=None):
@@ -262,3 +278,65 @@ def export():
         writer.writerow([r["time"], r["depth"], r["depth_m"], *(r[k] for k in METRICS)])
     return Response("\ufeff" + output.getvalue(), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="fishmon365-mediciones.csv"'})
+
+
+# ================= CONTROL MANUAL DEL MOTOR =================
+# El dashboard crea la orden; la central la consulta con su clave de dispositivo,
+# la envia por LoRa a la boya y luego informa si la boya la recibio.
+
+def motor_row(row):
+    return dict(id=row["id"], creada=row["created_at"], actualizada=row["updated_at"],
+                accion=row["action"], duracion_ms=row["duration_ms"], nivel=row["level"], estado=row["status"])
+
+
+def expire_old_orders(q):
+    limit = (datetime.now(timezone.utc) - MOTOR_ORDER_TTL).isoformat()
+    q("UPDATE motor_orders SET status='vencida', updated_at=? WHERE status IN ('pendiente', 'enviada') AND created_at < ?",
+      (now(), limit))
+
+
+@app.post("/api/motor", status_code=201)
+def create_motor_order(data: MotorOrder):
+    with database() as q:
+        limits_from(q, lock=True)
+        require_admin(q, data.password)
+        expire_old_orders(q)
+        if q("SELECT id FROM motor_orders WHERE status IN ('pendiente', 'enviada')").fetchone():
+            raise HTTPException(409, "Ya hay una orden en curso; espera a que la boya la reciba")
+        order_id = uuid4().hex[:8]
+        q("INSERT INTO motor_orders VALUES (?, ?, ?, ?, ?, ?, ?)",
+          (order_id, now(), now(), data.accion, data.duracion_ms, data.nivel, "pendiente"))
+        row = q("SELECT * FROM motor_orders WHERE id=?", (order_id,)).fetchone()
+    return motor_row(row)
+
+
+@app.get("/api/motor")
+def motor_orders():
+    with database() as q:
+        expire_old_orders(q)
+        rows = q("SELECT * FROM motor_orders ORDER BY created_at DESC LIMIT 8").fetchall()
+    return {"ordenes": [motor_row(r) for r in rows], "max_ms": MOTOR_MAX_MS}
+
+
+@app.get("/api/motor/pendiente")
+def next_motor_order(x_api_key: str = Header(default="")):
+    require_secret(x_api_key, "DEVICE_API_KEY")
+    with database() as q:
+        limits_from(q, lock=True)
+        expire_old_orders(q)
+        row = q("SELECT * FROM motor_orders WHERE status IN ('pendiente', 'enviada') ORDER BY created_at LIMIT 1").fetchone()
+        if not row:
+            return {"id": None}
+        q("UPDATE motor_orders SET status='enviada', updated_at=? WHERE id=?", (now(), row["id"]))
+    return {"id": row["id"], "accion": "up" if row["action"] == "subir" else "down",
+            "duracion_ms": row["duration_ms"], "nivel": LEVELS.index(row["level"])}
+
+
+@app.post("/api/motor/{order_id}/estado")
+def report_motor_order(order_id: str, data: MotorStatus, x_api_key: str = Header(default="")):
+    require_secret(x_api_key, "DEVICE_API_KEY")
+    with database() as q:
+        if not q("SELECT id FROM motor_orders WHERE id=?", (order_id,)).fetchone():
+            raise HTTPException(404, "Orden no encontrada")
+        q("UPDATE motor_orders SET status=?, updated_at=? WHERE id=?", (data.estado, now(), order_id))
+    return {"ok": True}
