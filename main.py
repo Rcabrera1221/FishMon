@@ -22,7 +22,7 @@ LEVELS = ("surface", "middle", "bottom")
 METRICS = {"do": "Oxígeno disuelto", "temp": "Temperatura", "ph": "pH",
            "turbidity": "Turbidez", "conductivity": "Conductividad"}
 MOTOR_ORDER_TTL = timedelta(minutes=2)   # una orden vieja no se ejecuta (la sonda podria moverse sin que nadie mire)
-MOTOR_MAX_MS = 15000
+MOTOR_MAX_MS = 3_600_000   # 1 hora: solo un tope tecnico, la duracion es libre
 DEFAULT_LIMITS = {"do": {"min": 6, "max": 8.5}, "temp": {"min": 9, "max": 14},
                   "ph": {"min": 6.5, "max": 8}, "turbidity": {"min": 5, "max": 20},
                   "conductivity": {"min": 20, "max": 500}}
@@ -145,10 +145,15 @@ class PasswordChange(BaseModel):
 
 class MotorOrder(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    password: str
-    accion: Literal["subir", "bajar"]
-    duracion_ms: int = Field(ge=100, le=MOTOR_MAX_MS)
+    accion: Literal["subir", "bajar", "detener"]
+    duracion_ms: int = Field(default=0, ge=0, le=MOTOR_MAX_MS)
     nivel: Literal["surface", "middle", "bottom"]
+
+    @model_validator(mode="after")
+    def check_duration(self):
+        if self.accion != "detener" and self.duracion_ms < 1:
+            raise ValueError("La duración debe ser mayor que 0 ms")
+        return self
 
 
 class MotorStatus(BaseModel):
@@ -299,9 +304,10 @@ def expire_old_orders(q):
 def create_motor_order(data: MotorOrder):
     with database() as q:
         limits_from(q, lock=True)
-        require_admin(q, data.password)
         expire_old_orders(q)
-        if q("SELECT id FROM motor_orders WHERE status IN ('pendiente', 'enviada')").fetchone():
+        if data.accion == "detener":   # detener tiene prioridad: anula las ordenes que aun no llegan
+            q("UPDATE motor_orders SET status='cancelada', updated_at=? WHERE status IN ('pendiente', 'enviada')", (now(),))
+        elif q("SELECT id FROM motor_orders WHERE status IN ('pendiente', 'enviada')").fetchone():
             raise HTTPException(409, "Ya hay una orden en curso; espera a que la boya la reciba")
         order_id = uuid4().hex[:8]
         q("INSERT INTO motor_orders VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -328,7 +334,8 @@ def next_motor_order(x_api_key: str = Header(default="")):
         if not row:
             return {"id": None}
         q("UPDATE motor_orders SET status='enviada', updated_at=? WHERE id=?", (now(), row["id"]))
-    return {"id": row["id"], "accion": "up" if row["action"] == "subir" else "down",
+    accion = {"subir": "up", "bajar": "down", "detener": "stop"}[row["action"]]
+    return {"id": row["id"], "accion": accion,
             "duracion_ms": row["duration_ms"], "nivel": LEVELS.index(row["level"])}
 
 
