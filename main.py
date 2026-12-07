@@ -106,7 +106,7 @@ class Reading(BaseModel):
     profundidad_m: float = Field(ge=0, le=100)
     oxigeno_disuelto: float | None = Field(default=None, ge=0)
     temperatura: float | None = None
-    ph: float | None = Field(default=None, ge=0, le=14)
+    ph: float | None = Field(default=None, ge=-10, le=14)   # voltaje del sensor (puede ser negativo)
     turbidez: float | None = Field(default=None, ge=0)
     conductividad: float | None = Field(default=None, ge=0)
 
@@ -154,6 +154,12 @@ class MotorOrder(BaseModel):
         if self.accion != "detener" and self.duracion_ms < 1:
             raise ValueError("La duración debe ser mayor que 0 ms")
         return self
+
+
+class DeleteReadings(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    password: str
+    antes_de: datetime   # se borran las mediciones y alertas recibidas antes de esta fecha/hora
 
 
 class MotorStatus(BaseModel):
@@ -277,12 +283,24 @@ def export():
         rows = q("SELECT payload FROM readings ORDER BY received_at").fetchall()
     output = io.StringIO()
     writer = csv.writer(output)
-    writer.writerow(["fecha_hora_utc", "nivel", "profundidad_m", "oxigeno_mg_l", "temperatura_c", "ph", "turbidez_ntu", "conductividad_us_cm"])
+    writer.writerow(["fecha_hora_utc", "nivel", "profundidad_m", "oxigeno_v", "temperatura_c", "ph_v", "turbidez_v", "resistencia_ohm"])
     for row in rows:
         r = json.loads(row["payload"])
         writer.writerow([r["time"], r["depth"], r["depth_m"], *(r[k] for k in METRICS)])
     return Response("\ufeff" + output.getvalue(), media_type="text/csv; charset=utf-8",
                     headers={"Content-Disposition": 'attachment; filename="fishmon365-mediciones.csv"'})
+
+
+@app.post("/api/mediciones/borrar")
+def delete_test_readings(data: DeleteReadings):
+    limit = data.antes_de if data.antes_de.tzinfo else data.antes_de.replace(tzinfo=timezone.utc)
+    limit = limit.astimezone(timezone.utc).isoformat()
+    with database() as q:
+        limits_from(q, lock=True)
+        require_admin(q, data.password)
+        readings = q("DELETE FROM readings WHERE received_at < ?", (limit,)).rowcount
+        events = q("DELETE FROM events WHERE received_at < ?", (limit,)).rowcount
+    return {"ok": True, "mediciones_borradas": readings, "alertas_borradas": events}
 
 
 # ================= CONTROL MANUAL DEL MOTOR =================
